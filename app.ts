@@ -17,7 +17,12 @@ const CLIENT_READY_POLL_INTERVAL = 100; // ms
 // Spicetify.Player.data only appears once a track is loaded,
 // which on an idle session can take minutes, so this wait stays off the loader's promise.
 function isClientReady() {
-	return Boolean(client.player?.data && client.uri && client.locale && client.cosmos && client.react);
+	return Boolean(
+		client.player?.origin?.getState &&
+			client.player?.addEventListener &&
+			client.uri?.from &&
+			typeof Spicetify.getAudioData === "function",
+	);
 }
 
 function sleep(ms: number) {

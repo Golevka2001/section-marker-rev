@@ -91,7 +91,7 @@ export async function injectInterface(signal: AbortSignal): Promise<() => void> 
 	};
 
 	// Without it there is nowhere to mount the markers.
-	const root = await waitForElm("#main > .Root");
+	const root = await waitForElm(".Root");
 
 	// Unloaded while waiting, so there is nothing left to mount.
 	if (signal.aborted) {
@@ -105,7 +105,7 @@ export async function injectInterface(signal: AbortSignal): Promise<() => void> 
 	}
 
 	unwatchProgressBar = watchForElement(
-		".playback-bar .playback-progressbar",
+		'.playback-bar :is(.progress-bar, .playback-progressbar, [data-testid="playback-progressbar"])',
 		root,
 		(el) => {
 			mountProgressBar(el as HTMLElement);
@@ -169,9 +169,13 @@ function pollMiniPlayer() {
 			watchDocument(doc);
 		}
 
-		for (const bar of Array.from(doc.querySelectorAll<HTMLElement>(".playback-progressbar"))) {
+		for (const bar of Array.from(
+			doc.querySelectorAll<HTMLElement>(
+				'.playback-bar :is(.progress-bar, .playback-progressbar, [data-testid="playback-progressbar"])',
+			),
+		)) {
 			// The volume slider wears the same classes and must not be marked up
-			if (bar.closest(".volume-bar__slider-container")) continue;
+			if (bar.closest('.volume-bar__slider-container, [data-testid="volume-bar"]')) continue;
 
 			mountProgressBar(bar);
 		}
@@ -310,6 +314,9 @@ function getSliderArea(bar: HTMLElement) {
 // a taller playbar grows the component but not the line, and measuring the component leaves a marker inside a tall bar.
 function getBarLine(sliderArea: HTMLElement) {
 	return (
+		sliderArea.querySelector<HTMLElement>(".x-progressBar-fillColor") ??
+		sliderArea.querySelector<HTMLElement>(".x-progressBar-progressFillColor") ??
+		sliderArea.querySelector<HTMLElement>(".x-progressBar-progressBarBg") ??
 		sliderArea.querySelector<HTMLElement>(".x-progressBar-foreground") ??
 		sliderArea.querySelector<HTMLElement>(".x-progressBar-middleground") ??
 		sliderArea.querySelector<HTMLElement>(".x-progressBar-background")
