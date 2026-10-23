@@ -35,13 +35,5 @@
 		// The client's ambient surface, declared by spicetify-extra.d.ts.
 		"Spicetify": "readonly",
 		"MAP": "readonly"
-	},
-	"overrides": [
-		{
-			"files": ["test/**"],
-			"env": {
-				"node": true
-			}
-		}
-	]
+	}
 }

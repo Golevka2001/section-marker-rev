@@ -32,7 +32,6 @@ export type AnalysisCache = {
 
 export function createAnalysisCache(
 	fetchAnalysis: (uri: string) => Promise<AudioAnalysis.Analysis>,
-	// Injected so the tests need not wait in real time.
 	now: () => number = Date.now,
 ): AnalysisCache {
 	// The promise is stored rather than the result,
